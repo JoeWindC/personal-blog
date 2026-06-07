@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Article | Lin Notes</title>
+  <meta name="description" content="Article page for Lin Notes personal blog.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell article-shell">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Lin Notes home">
+        <span class="brand-mark">LIN</span>
+        <span class="brand-text">Notes & Field Journal</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="index.html#writing">Writing</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <article class="article-hero">
+        <a class="article-back" href="index.html#writing">Back to archive</a>
+        <div class="featured-meta">
+          <span id="article-category">Essay</span>
+          <span id="article-date">2026.06</span>
+        </div>
+        <h1 id="article-title">Article title</h1>
+        <p class="article-summary" id="article-summary">Article summary</p>
+        <div class="article-submeta">
+          <span id="article-read-time">5 min read</span>
+          <span id="article-slug">article</span>
+        </div>
+      </article>
+
+      <section class="article-body-wrap">
+        <div class="article-body" id="article-body"></div>
+        <aside class="article-side">
+          <p class="desk-kicker">Reading note</p>
+          <p>
+            这个详情页模板已经接好了动态内容渲染。你后续只需要继续往
+            `posts-data.js` 里补文章，就能扩展出更多静态内容页。
+          </p>
+          <a class="desk-link" href="index.html">返回首页</a>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Lin Notes. Static article page template.</p>
+      <p id="article-footer-year"></p>
+    </footer>
+  </div>
+
+  <script src="posts-data.js"></script>
+  <script src="article.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lin Notes | Personal Blog</title>
+  <meta name="description" content="A personal blog with essays, notes, experiments, and selected work.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Lin Notes home">
+        <span class="brand-mark">LIN</span>
+        <span class="brand-text">Notes & Field Journal</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#writing">Writing</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <p class="eyebrow">Personal blog / essays / build logs</p>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>把作品、思考和成长轨迹，写成一个有温度的数字居所。</h1>
+            <p class="hero-text">
+              这是一个偏杂志感的个人博客首页，适合放文章、项目复盘、生活札记和个人介绍。
+              我把它设计得更像一份持续更新的 field journal，而不是千篇一律的模板主页。
+            </p>
+            <div class="hero-actions">
+              <a class="button button-solid" href="#writing">进入文章区</a>
+              <a class="button button-ghost" href="#about">了解我</a>
+            </div>
+          </div>
+          <aside class="hero-panel">
+            <p class="panel-kicker">Current focus</p>
+            <ul class="panel-list">
+              <li>记录技术实践与个人输出</li>
+              <li>沉淀长期可复用的经验</li>
+              <li>搭建属于自己的线上名片</li>
+            </ul>
+            <div class="hero-stats">
+              <div>
+                <span class="stat-value">12</span>
+                <span class="stat-label">精选文章</span>
+              </div>
+              <div>
+                <span class="stat-value">04</span>
+                <span class="stat-label">主题栏目</span>
+              </div>
+              <div>
+                <span class="stat-value">24/7</span>
+                <span class="stat-label">静态可部署</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="marquee" aria-label="Highlights">
+        <span>ESSAYS</span>
+        <span>PROJECT NOTES</span>
+        <span>BOOKMARKS</span>
+        <span>THINKING IN PUBLIC</span>
+        <span>CREATIVE WORK</span>
+      </section>
+
+      <section class="featured">
+        <div class="section-heading">
+          <p class="eyebrow">Featured story</p>
+          <h2>本周主打文章</h2>
+        </div>
+        <article class="featured-card" id="featured-post">
+          <div class="featured-meta">
+            <span id="featured-tag">Build</span>
+            <span id="featured-date">2026.06</span>
+          </div>
+          <h3 id="featured-title">Building a calm corner on the internet</h3>
+          <p id="featured-summary">
+            A place for writing, experimenting, and documenting slow progress with care.
+          </p>
+          <div class="featured-footer">
+            <span id="featured-read-time">6 min read</span>
+            <div class="featured-actions">
+              <a class="button button-ghost button-inline" id="featured-link" href="article.html">阅读全文</a>
+              <button class="button button-ghost button-inline" id="shuffle-post" type="button">换一篇看看</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="writing" id="writing">
+        <div class="section-heading">
+          <p class="eyebrow">Writing archive</p>
+          <h2>文章与笔记</h2>
+        </div>
+        <div class="writing-toolbar">
+          <div class="filters" id="filters" aria-label="Category filters"></div>
+          <p class="toolbar-note">点击文章卡片，右侧会同步展示摘要。</p>
+        </div>
+        <div class="writing-layout">
+          <div class="post-grid" id="post-grid"></div>
+          <aside class="reading-desk" id="reading-desk">
+            <p class="desk-kicker">Reading desk</p>
+            <h3 id="desk-title">从首页开始，讲清楚你是谁、在做什么、为什么值得被关注。</h3>
+            <p id="desk-body">
+              优秀的个人博客不是简单堆文章，而是让陌生人在几十秒内认识你的关注点、审美和行动力。
+            </p>
+            <div class="desk-meta">
+              <span id="desk-category">Identity</span>
+              <span id="desk-time">5 min read</span>
+            </div>
+            <a class="desk-link" id="desk-link" href="article.html">阅读全文</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="signals">
+        <div class="section-heading">
+          <p class="eyebrow">Now / next / beyond</p>
+          <h2>站点信号</h2>
+        </div>
+        <div class="signals-grid">
+          <article>
+            <h3>Now</h3>
+            <p>持续更新博客文章，把临时灵感整理成可检索、可沉淀的长期资产。</p>
+          </article>
+          <article>
+            <h3>Next</h3>
+            <p>增加真实文章详情页、归档页、RSS、评论系统，逐步演化成完整内容站。</p>
+          </article>
+          <article>
+            <h3>Beyond</h3>
+            <p>把博客和个人作品集、邮件订阅、项目发布日志整合成统一的个人品牌入口。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About this space</p>
+          <h2>关于这个博客</h2>
+        </div>
+        <div class="about-layout">
+          <p class="about-lead">
+            这里适合你放个人介绍、职业方向、正在研究的话题，以及想被别人如何记住。
+            如果你愿意，后续我也可以继续帮你把真实内容、头像、项目经历和文章详情页都填进去。
+          </p>
+          <div class="about-notes">
+            <div>
+              <span class="note-label">Tone</span>
+              <p>克制、清晰、带一点编辑部气质。</p>
+            </div>
+            <div>
+              <span class="note-label">Stack</span>
+              <p>纯静态 HTML / CSS / JS，无需安装依赖即可部署。</p>
+            </div>
+            <div>
+              <span class="note-label">Ready</span>
+              <p>支持桌面端和移动端，适合直接挂到静态托管平台。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact" id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>让别人找到你</h2>
+        </div>
+        <div class="contact-card">
+          <p>把这里替换成你的邮箱、微信引导、GitHub、即刻、X 或公众号链接。</p>
+          <div class="contact-links">
+            <a href="mailto:hello@example.com">hello@example.com</a>
+            <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Lin Notes. Built as a static personal blog and ready for deployment.</p>
+      <p id="footer-year"></p>
+    </footer>
+  </div>
+
+  <script src="posts-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
