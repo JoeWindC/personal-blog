@@ -14,6 +14,18 @@ function Require-Command {
   }
 }
 
+function Run-Native {
+  param(
+    [string]$Command,
+    [string[]]$Arguments
+  )
+
+  & $Command @Arguments
+  if ($LASTEXITCODE -ne 0) {
+    throw "Command failed: $Command $($Arguments -join ' ')"
+  }
+}
+
 Require-Command git
 Require-Command gh
 
@@ -55,44 +67,25 @@ if ($LASTEXITCODE -ne 0) {
 $ErrorActionPreference = $previousErrorActionPreference
 
 if (-not $repoExists) {
-  gh repo create $RepoName $repoVisibility --source . --remote origin
+  Run-Native gh @("repo", "create", $RepoName, $repoVisibility, "--source", ".", "--remote", "origin")
 }
 else {
   git remote get-url origin 1>$null 2>$null
   if ($LASTEXITCODE -ne 0) {
-    git remote add origin "https://github.com/$repoOwner/$RepoName.git"
+    Run-Native git @("remote", "add", "origin", "https://github.com/$repoOwner/$RepoName.git")
   }
 }
 
-git add .github .gitignore 404.html README.md article.html article.js index.html netlify.toml posts-data.js script.js server.js start-preview.ps1 styles.css vercel.json deploy-github-pages.ps1
+Run-Native git @("add", ".github", ".gitignore", "404.html", "README.md", "article.html", "article.js", "index.html", "netlify.toml", "posts-data.js", "script.js", "server.js", "start-preview.ps1", "styles.css", "vercel.json", "deploy-github-pages.ps1")
 
 if (-not (git diff --cached --quiet)) {
-  git commit -m "Create personal blog"
+  Run-Native git @("commit", "-m", "Create personal blog")
 }
 
-git branch -M main
-git push -u origin main
+Run-Native git @("branch", "-M", "main")
+Run-Native git @("push", "-u", "origin", "main")
 
-$pagesCreated = $true
-gh api `
-  --method POST `
-  -H "Accept: application/vnd.github+json" `
-  "/repos/$repoOwner/$RepoName/pages" `
-  -f source.branch="main" `
-  -f source.path="/" 1>$null 2>$null
-
-if ($LASTEXITCODE -ne 0) {
-  $pagesCreated = $false
-}
-
-if (-not $pagesCreated) {
-  gh api `
-  --method PUT `
-  -H "Accept: application/vnd.github+json" `
-  "/repos/$repoOwner/$RepoName/pages" `
-  -f source.branch="main" `
-  -f source.path="/"
-}
+Write-Host "Push complete. GitHub Actions will deploy Pages from .github/workflows/deploy-pages.yml."
 
 Write-Host ""
 Write-Host "Deployment started."
